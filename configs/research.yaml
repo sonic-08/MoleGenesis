@@ -1,0 +1,114 @@
+# MOLGENESIS Research Configuration
+# Full labeled MoleculeNet benchmarks + bounded MOSES generator corpus.
+
+profile: research
+seed: 42
+seeds: [42, 43, 44]
+
+data:
+  primary_task: esol
+  tasks: [esol, freesolv, lipophilicity]
+  labeled_limit_per_task: null
+  generator_limit: 20000
+  max_tokens: 80
+  split_fractions: [0.70, 0.15, 0.15]
+  calibration_fraction_of_val: 0.50
+  min_calibration_samples: 30
+  exclude_heldout_scaffolds_from_vae: true
+  sources:
+    esol:
+      url: "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/delaney-processed.csv"
+      smiles_col: "smiles"
+      target_col: "measured log solubility in mols per litre"
+      id_col: "Compound ID"
+      unit: "log10(mol/L)"
+      license: "MIT / MoleculeNet public benchmark"
+    freesolv:
+      url: "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/SAMPL.csv"
+      smiles_col: "smiles"
+      target_col: "expt"
+      id_col: "iupac"
+      unit: "kcal/mol"
+      license: "CC-BY / MoleculeNet SAMPL"
+    lipophilicity:
+      url: "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/Lipophilicity.csv"
+      smiles_col: "smiles"
+      target_col: "exp"
+      id_col: "CMPD_CHEMBLID"
+      unit: "logD (pH 7.4)"
+      license: "CC-BY-SA / ChEMBL MoleculeNet"
+    moses:
+      url: "https://media.githubusercontent.com/media/molecularsets/moses/master/data/train.csv"
+      smiles_col: "SMILES"
+      license: "MIT / MOSES"
+
+chemistry:
+  domain_version: "1.0.0"
+  allowed_elements: ["C", "H", "N", "O", "S", "F", "Cl", "Br", "I", "P", "B"]
+  max_heavy_atoms: 50
+  min_heavy_atoms: 3
+  max_molecular_weight: 700.0
+  allow_disconnected: false
+  allow_radicals: false
+  allow_isotopes: false
+  preserve_stereochemistry: true
+  ood_similarity_threshold: 0.30
+
+features:
+  morgan_radius: 2
+  morgan_nbits: 2048
+
+baseline:
+  ridge_alphas: [0.01, 0.1, 1.0, 10.0, 100.0]
+  rf_n_estimators: [100, 200]
+  rf_max_depths: [10, 20, null]
+
+gnn:
+  hidden_dim: 96
+  message_steps: 3
+  dropout: 0.1
+  batch_size: 32
+  max_epochs: 100
+  patience: 12
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  loss: "huber"
+  grad_clip: 5.0
+  ensemble_size: 3
+
+uncertainty:
+  alpha: 0.10
+  spread_floor: 0.05
+  normalize_by_spread: true
+
+vae:
+  embedding_dim: 96
+  hidden_dim: 128
+  latent_dim: 32
+  num_layers: 1
+  dropout: 0.1
+  batch_size: 64
+  max_epochs: 40
+  learning_rate: 0.001
+  kl_warmup_epochs: 10
+  kl_max_weight: 1.0
+  grad_clip: 5.0
+  eval_samples: 500
+
+search:
+  population_size: 48
+  evaluation_budget: 1000
+  latent_bound: 3.0
+  uncertainty_alpha: 0.10
+  uncertainty_penalty_weight: 0.5
+  ood_penalty: 10.0
+  target_solubility_min: -4.0
+  target_mw_max: 500.0
+  top_k_diverse: 20
+  benchmark_methods: ["random_latent", "library_screen", "nsga2_blind", "nsga2_uncertainty"]
+
+runtime:
+  workers: 0
+  checkpoint_every_epochs: 1
+  device: "auto"
+  use_amp: false

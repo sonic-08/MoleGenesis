@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "molgenesis"
+version = "0.1.0"
+description = "Resource-efficient, uncertainty-aware inverse molecular design research platform"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "MOLGENESIS Contributors" }
+]
+dependencies = [
+  "numpy>=1.24,<3.0",
+  "pandas>=2.0,<3.0",
+  "scikit-learn>=1.3,<2.0",
+  "torch>=2.1",
+  "rdkit>=2023.9.1",
+  "selfies>=2.1.1",
+  "pymoo>=0.6.1",
+  "PyYAML>=6.0",
+  "matplotlib>=3.7",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+ui = ["gradio>=4.0"]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
