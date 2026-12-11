@@ -1,0 +1,43 @@
+project: MOLGENESIS
+phase: 3
+version: "3.0.0"
+seed_list: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+profiles:
+  smoke:
+    seed_list: [42]
+    attempted_proposals: 30
+    unique_predictor_calls: 20
+    wall_clock_seconds: 15.0
+  standard:
+    seed_list: [42, 43, 44]
+    attempted_proposals: 1000
+    unique_predictor_calls: 250
+    wall_clock_seconds: 60.0
+  research:
+    seed_list: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+    attempted_proposals: 1000
+    unique_predictor_calls: 250
+    wall_clock_seconds: 120.0
+methods:
+  - library_screen
+  - random_latent
+  - nsga2_blind
+  - nsga2_uncertainty_phase2
+  - nsga2_uncertainty_v3
+  - risk_filter_posthoc
+protocols:
+  - A_equal_attempts
+  - B_equal_unique
+primary_endpoint: supported_only_hypervolume_at_equal_unique_calls
+secondary_endpoints:
+  - feasible_hypervolume
+  - supported_unique_yield
+  - in_domain_pareto_count
+  - distinct_scaffolds
+  - wall_time_seconds
+  - missing_independent_label_fraction
+failure_policy:
+  no_silent_budget_reduction: true
+  fail_on_hash_mismatch: true
+  preserve_partial_results: true
+  forbid_test_label_tuning: true

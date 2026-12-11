@@ -1,0 +1,19 @@
+project: MOLGENESIS
+phase: 3
+profile: research
+version: "3.0.0"
+seed: 42
+seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+device: auto
+primary_task: esol
+tasks: [esol, freesolv, lipophilicity]
+base_config: configs/phase2_research.yaml
+objective_config: configs/phase3/objectives_v3.yaml
+policy_config: configs/phase3/candidate_policy_v3.yaml
+benchmark_config: configs/phase3/benchmark_v3.yaml
+hypotheses_config: configs/phase3/hypotheses.yaml
+external_config: configs/phase3/external_validation.yaml
+allow_missing_checkpoints: false
+allow_fresh_smoke_training: false
+external_lookup_enabled: false
+checkpoint_interval: 25

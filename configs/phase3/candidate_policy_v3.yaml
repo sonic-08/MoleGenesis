@@ -1,0 +1,38 @@
+version: "3.0.0"
+chemical_identity:
+  stereo_sensitive: true
+  keep_original_smiles: true
+  tautomer_separate_view: true
+  allow_disconnected: false
+  standardization_version: "3.0.0"
+applicability:
+  enabled: true
+  thresholds_source: training_and_model_selection_only
+  supported_similarity: 0.30
+  borderline_similarity: 0.22
+  mw_range: [50.0, 600.0]
+  clogp_range: [-3.0, 6.0]
+  permitted_for_primary_shortlist: ["supported"]
+  borderline_in_diagnostic_only: true
+  invalid_or_unknown_behavior: abstain
+novelty:
+  exclude_training_identity_matches: true
+  local_dataset_novelty_is_not_global_novelty: true
+ranking:
+  primary: supported_only_pareto
+  stability_analysis: true
+  deduplicate_by_canonical_structure: true
+  shortlist_exploration_cap: 50
+  validation_priority_target: 12
+  priority_mix:
+    strong_front: 6
+    high_disagreement: 3
+    independent_controls: 3
+calibration:
+  use_prespecified_calibrator: true
+  alphas: [0.20, 0.10, 0.05]
+  no_selected_molecule_guarantees: true
+external_evidence:
+  require_identity_and_conditions_for_measured_label: true
+  permit_missing_evidence: true
+  prohibit_training_labels_as_independent: true

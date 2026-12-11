@@ -1,0 +1,32 @@
+version: "3.0.0"
+reference_point: [6.0, 1.0, 0.0]
+preferred_mw_target: 280.0
+preferred_mw_range: [120.0, 450.0]
+uncertainty_penalty_lambda: 0.25
+uncertainty_penalty_phase2_lambda: 0.25
+risk_budget_max_half_width: 2.5
+objectives:
+  - id: f1_solubility
+    name: "Predicted ESOL solubility proxy (negated)"
+    direction: minimize
+    unit: "log10(mol/L)"
+    formula: "-(pred_logS - lambda * pi_half_width)"
+    confidence: predicted
+    missing_policy: reject
+    chemistry_meaning: "Higher logS indicates higher predicted aqueous solubility; valid only within ESOL domain."
+  - id: f2_size
+    name: "Soft molecular weight deviation from 280 Da"
+    direction: minimize
+    unit: "dimensionless"
+    formula: "abs(mol_weight - 280.0) / 400.0"
+    confidence: calculated
+    missing_policy: reject
+    chemistry_meaning: "Keeps candidates in ordinary small-molecule range without collapsing to tiny fragments."
+  - id: f3_novelty
+    name: "Training-set Tanimoto dissimilarity proxy (negated)"
+    direction: minimize
+    unit: "dimensionless"
+    formula: "max_train_tanimoto - 1.0"
+    confidence: heuristic
+    missing_policy: reject
+    chemistry_meaning: "Lower values indicate lower Morgan Tanimoto similarity to ESOL training molecules; not patent novelty."

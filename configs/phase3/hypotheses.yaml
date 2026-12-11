@@ -1,0 +1,17 @@
+version: "3.0.0"
+preregistered_hypotheses:
+  H3_A_reproducibility:
+    description: "Fresh test MAE reproduces frozen Phase 2 within 1e-4 when checkpoints and splits match."
+    tolerance_mae: 0.0001
+  H3_B_calibration:
+    description: "Split conformal intervals achieve nominal coverage within Wilson CI on untouched held-out test sets."
+    nominal_alpha: 0.10
+  H3_C_risk_aware_selection:
+    description: "Predefined risk-aware policy reduces unsupported shortlist fraction vs blind NSGA-II at equal unique calls."
+    primary_metric: "supported_only_hypervolume_at_equal_unique_calls"
+  H3_D_ranking_robustness:
+    description: "Supported-only Pareto front retains >= 0.50 Jaccard stability under prespecified perturbations."
+    min_jaccard: 0.50
+  H3_E_external_verification:
+    description: "Shortlisted candidates receive properly sourced identity/experimental matching when available."
+    min_matched_records: 1

@@ -59,6 +59,17 @@ All Phase 1 code and historical exports (`experiments/legacy/run_20261211_033004
   ```
 - See [COLAB_RUNBOOK.md](docs/phase2/COLAB_RUNBOOK.md) for Colab launch, resume, and offline `dashboard_phase2.html` export instructions.
 
+## Phase 3 Verification & Evidence-Gated Prioritization
+
+Phase 3 adds non-destructive verification, split/identity auditing, supported-only Pareto ranking, paired-seed search protocols, optional PubChem identity lookup, and an offline 7-tab evidence dashboard (`dashboard_phase3.html`):
+- Configs: `configs/phase3/{smoke,standard,research,hypotheses,objectives_v3,candidate_policy_v3,benchmark_v3,external_validation}.yaml`
+- Scripts: `scripts/phase3/*.py` (`doctor.py`, `freeze_phase2.py`, `audit_data.py`, `audit_candidates.py`, `audit_objectives.py`, `reproduce_predictors.py`, `calibration_study.py`, `benchmark_optimizers.py`, `sensitivity_study.py`, `shortlist.py`, `lookup_external.py`, `validate_references.py`, `generate_research_report.py`, `make_dashboard.py`, `test_release.py`, `run_phase3.py`)
+- Release verification:
+  ```bash
+  python scripts/phase3/test_release.py --config configs/phase3/smoke.yaml --output-dir experiments/phase3/release/smoke
+  ```
+- See [COLAB_EXECUTION.md](docs/phase3/COLAB_EXECUTION.md) for full Colab commands.
+
 ## Beginner Glossary
 
 - **Atom & Bond**: The nodes (chemical elements like C, N, O) and edges (single, double, aromatic connections) of a molecule.

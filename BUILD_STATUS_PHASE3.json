@@ -1,0 +1,25 @@
+{
+  "phase": 3,
+  "version": "3.0.0",
+  "updated_at": "2026-12-11",
+  "status": "COMPLETE_WITH_COLAB_EXECUTION_PENDING",
+  "release_check": {
+    "command": "python scripts/phase3/test_release.py --config configs/phase3/smoke.yaml --output-dir experiments/phase3/release/smoke",
+    "passed": true,
+    "tests_passed": 12,
+    "tests_failed": 0,
+    "notebooks_in_repo": 0
+  },
+  "missing_inputs_locally": [
+    "PHASE2_RESEARCH_REPORT.md",
+    "benchmark_summary_phase2.csv",
+    "phase2_candidates.csv",
+    "dashboard_phase2.html",
+    "phase2_checkpoints"
+  ],
+  "deferred_to_colab": [
+    "configs/phase3/standard.yaml",
+    "configs/phase3/research.yaml",
+    "online_pubchem_lookup"
+  ]
+}

@@ -1,0 +1,12 @@
+version: "3.0.0"
+pubchem:
+  base_url: "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
+  timeout_seconds: 15
+  max_retries: 3
+  min_interval_seconds: 0.35
+  max_requests: 50
+  offline_default: true
+measured_solubility:
+  expected_unit: "log10(mol/L)"
+  required_conditions: ["temperature_c", "ph"]
+  reference_csv_path: null

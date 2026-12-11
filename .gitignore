@@ -41,6 +41,7 @@ workdir/
 molgenesis-work/
 molgenesis-smoke/
 experiments/phase2/
+experiments/phase3/
 *.ckpt
 *.pt
 *.pth
