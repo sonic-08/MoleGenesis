@@ -40,6 +40,7 @@ runs/
 workdir/
 molgenesis-work/
 molgenesis-smoke/
+experiments/phase2/
 *.ckpt
 *.pt
 *.pth

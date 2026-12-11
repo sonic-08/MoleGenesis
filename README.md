@@ -47,6 +47,18 @@ Every script supports `--help` and returns nonzero on failure:
 - `python scripts/sync_artifacts.py --source DIR --destination DIR [--restore]`
 - `python scripts/run_pipeline.py --config PATH --workdir DIR [--device auto|cpu|cuda] [--seed INT] [--resume] [--from-stage STAGE] [--to-stage STAGE]`
 
+## Phase 2 Research Upgrade
+
+All Phase 1 code and historical exports (`experiments/legacy/run_20261211_033004/`) are preserved. Phase 2 adds:
+- `configs/phase2_smoke.yaml`, `configs/phase2_research.yaml`, `configs/phase2_ablation.yaml`
+- `scripts/audit_phase2.py`, `scripts/tune_predictors_phase2.py`, `scripts/evaluate_predictors_phase2.py`, `scripts/train_generator_phase2.py`, `scripts/diagnose_generator_phase2.py`, `scripts/calibrate_phase2.py`, `scripts/benchmark_search_phase2.py`, `scripts/evaluate_candidates_phase2.py`, `scripts/verify_candidates_phase2.py`, `scripts/ablate_phase2.py`, `scripts/build_report_phase2.py`, `scripts/build_dashboard_phase2.py`, `scripts/run_phase2.py`
+- Run the complete Phase 2 pipeline:
+  ```bash
+  python scripts/run_phase2.py --config configs/phase2_smoke.yaml --workdir ./molgenesis-p2-smoke --device auto
+  python scripts/run_phase2.py --config configs/phase2_research.yaml --workdir ./molgenesis-p2-work --device auto
+  ```
+- See [COLAB_RUNBOOK.md](docs/phase2/COLAB_RUNBOOK.md) for Colab launch, resume, and offline `dashboard_phase2.html` export instructions.
+
 ## Beginner Glossary
 
 - **Atom & Bond**: The nodes (chemical elements like C, N, O) and edges (single, double, aromatic connections) of a molecule.
